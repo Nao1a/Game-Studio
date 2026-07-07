@@ -18,13 +18,12 @@
   background-color: var(--color-room);
   transform-origin: top left;
   transform: scale(var(--scene-scale, 1)) translateX(var(--scene-pan, 0px));
-  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
 }
 
 .scene-journey {
   position: relative;
-  min-height: 240vh;
+  min-height: 400vh;
   padding-top: 24px;
   margin-top: 12px;
 }
@@ -74,7 +73,6 @@
   inset: 0;
   width: 1200px;
   height: 100%;
-  transition: opacity 0.45s ease, transform 0.7s ease;
 }
 
 .scene-room-one {
