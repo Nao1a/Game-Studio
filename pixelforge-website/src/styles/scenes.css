@@ -1,7 +1,7 @@
 @import './animations.css';
 
 .scene-wrapper {
-  position: fixed;
+  position: sticky;
   top: 48px;
   left: 0;
   width: 100vw;
@@ -20,6 +20,71 @@
   transform: scale(var(--scene-scale, 1)) translateX(var(--scene-pan, 0px));
   transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
+}
+
+.scene-journey {
+  position: relative;
+  min-height: 240vh;
+  padding-top: 24px;
+  margin-top: 12px;
+}
+
+.scene-journey-intro {
+  max-width: 1180px;
+  margin: 0 auto 18px;
+  padding: 0 32px;
+}
+
+.scene-journey-kicker {
+  font-size: 6px;
+  color: var(--color-green);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.scene-journey-title {
+  font-size: 12px;
+  color: #fff;
+  line-height: 1.9;
+  max-width: 58ch;
+}
+
+.scene-journey-footer {
+  max-width: 1180px;
+  margin: 16px auto 0;
+  padding: 0 32px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.scene-journey-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background-color: rgba(8, 8, 18, 0.72);
+  font-size: 6px;
+  color: var(--color-muted);
+  letter-spacing: 1px;
+}
+
+.scene-room {
+  position: absolute;
+  inset: 0;
+  width: 1200px;
+  height: 100%;
+  transition: opacity 0.45s ease, transform 0.7s ease;
+}
+
+.scene-room-one {
+  opacity: clamp(0.45, var(--room-one-reveal, 0), 1);
+  transform: translateY(calc((1 - var(--room-one-reveal, 0)) * 18px));
+}
+
+.scene-room-two {
+  opacity: clamp(0.35, var(--room-two-reveal, 0), 1);
+  transform: translateY(calc((1 - var(--room-two-reveal, 0)) * 18px));
 }
 
 .room-1,

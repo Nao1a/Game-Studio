@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useRef } from 'react'
 import Room1 from './Room1'
 import Room2 from './Room2'
 import Toast from '../ui/Toast'
@@ -60,7 +61,8 @@ function renderModal(name, onClose) {
 }
 
 export default function Scene() {
-  const [panned, setPanned] = useState(false)
+  const journeyRef = useRef(null)
+  const [progress, setProgress] = useState(0)
   const [activeModal, setActiveModal] = useState(null)
   const [toast, setToast] = useState(null)
   const canPan = useCanPan()
@@ -68,19 +70,22 @@ export default function Scene() {
 
   useEffect(() => {
     function handleScroll() {
-      if (!canPan) return
+      if (!journeyRef.current) return
 
-      if (window.scrollY > 300 && !panned) {
-        setPanned(true)
-      }
-      if (window.scrollY < 100 && panned) {
-        setPanned(false)
-      }
+      const rect = journeyRef.current.getBoundingClientRect()
+      const travel = Math.max(1, rect.height - window.innerHeight)
+      const rawProgress = Math.min(1, Math.max(0, (-rect.top) / travel))
+      setProgress(rawProgress)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [panned, canPan])
+    window.addEventListener('resize', handleScroll)
+    handleScroll()
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+    }
+  }, [])
 
   function openModal(name) {
     setActiveModal(name)
@@ -94,15 +99,18 @@ export default function Scene() {
     setToast(message)
   }
 
-  // One room = full viewport width. Pan slides exactly one room left.
-  const scenePan = !canPan
-    ? '80px'
-    : panned
-      ? `-${ROOM_WIDTH}px`
-      : '0px'
+  const panProgress = canPan ? Math.min(1, Math.max(0, (progress - 0.42) / 0.22)) : 1
+  const scenePan = `-${ROOM_WIDTH * panProgress}px`
+  const roomOneReveal = Math.min(1, progress / 0.35)
+  const roomTwoReveal = Math.min(1, Math.max(0, (progress - 0.42) / 0.35))
 
   return (
-    <>
+    <section className='scene-journey' ref={journeyRef}>
+      <div className='scene-journey-intro'>
+        <div className='scene-journey-kicker'>ENTER THE STUDIO</div>
+        <div className='scene-journey-title'>Scroll down to drift into Room 1, then keep going to pan into Room 2.</div>
+      </div>
+
       <div className='scene-wrapper'>
         <div
           className='scene'
@@ -110,18 +118,23 @@ export default function Scene() {
             '--scene-scale': scale,
             '--scene-height': `${SCENE_HEIGHT}px`,
             '--scene-pan': scenePan,
+            '--room-one-reveal': roomOneReveal,
+            '--room-two-reveal': roomTwoReveal,
           }}
         >
-          <Room1 onOpenModal={openModal} onShowToast={showToast} />
-          <Room2 onOpenModal={openModal} onShowToast={showToast} />
+          <div className='scene-room scene-room-one'>
+            <Room1 onOpenModal={openModal} onShowToast={showToast} />
+          </div>
+          <div className='scene-room scene-room-two'>
+            <Room2 onOpenModal={openModal} onShowToast={showToast} />
+          </div>
         </div>
       </div>
 
-      {canPan && !panned && (
-        <div className='scroll-hint anim-scroll-hint'>
-          ▼ SCROLL TO EXPLORE ▼
-        </div>
-      )}
+      <div className='scene-journey-footer'>
+        <span className='scene-journey-pill'>ROOM 1: STUDIO FLOOR</span>
+        <span className='scene-journey-pill'>ROOM 2: DEV LOUNGE</span>
+      </div>
 
       {activeModal && (
         <div className='modal-overlay' onClick={closeModal}>
@@ -134,6 +147,6 @@ export default function Scene() {
       {toast && (
         <Toast message={toast} onDismiss={() => setToast(null)} />
       )}
-    </>
+    </section>
   )
 }

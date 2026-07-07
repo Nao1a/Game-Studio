@@ -117,3 +117,51 @@ button, [role='button'], .clickable, .scene-object {
   background-color: color-mix(in srgb, var(--color-card-color, var(--color-accent)) 8%, transparent);
   box-shadow: 0 0 12px color-mix(in srgb, var(--color-card-color, var(--color-accent)) 40%, transparent);
 }
+
+@keyframes float-lift {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes float-orbit {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+.float-lift {
+  animation: float-lift 5.5s ease-in-out infinite;
+}
+
+.float-orbit {
+  animation: float-orbit 7s ease-in-out infinite;
+}
+
+.float-orb {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: inset 0 0 18px rgba(255,255,255,0.08);
+  animation: float-lift 6.2s ease-in-out infinite;
+}
+
+.float-card {
+  width: 150px;
+  padding: 14px;
+  background-color: rgba(8, 8, 18, 0.92);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.28);
+}
+
+.float-card-one {
+  animation: float-lift 6.4s ease-in-out infinite;
+}
+
+.float-card-two {
+  animation: float-lift 7.1s ease-in-out infinite 0.4s;
+}
+
+.float-card-three {
+  animation: float-lift 6.8s ease-in-out infinite 0.8s;
+}
