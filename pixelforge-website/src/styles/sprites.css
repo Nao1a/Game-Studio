@@ -1,0 +1,193 @@
+@keyframes steam-wisp-1 {
+  0%   { opacity: 0; transform: translate(0, 0) scale(1); }
+  15%  { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(-2px, -28px) scale(0.6); }
+}
+
+@keyframes steam-wisp-2 {
+  0%   { opacity: 0; transform: translate(0, 0) scale(1); }
+  20%  { opacity: 0.7; }
+  100% { opacity: 0; transform: translate(3px, -32px) scale(0.5); }
+}
+
+@keyframes steam-wisp-3 {
+  0%   { opacity: 0; transform: translate(0, 0) scale(1); }
+  25%  { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(1px, -24px) scale(0.7); }
+}
+
+@keyframes tail-swish {
+  0%   { transform: rotate(-8deg); }
+  25%  { transform: rotate(14deg); }
+  50%  { transform: rotate(-12deg); }
+  75%  { transform: rotate(10deg); }
+  100% { transform: rotate(-8deg); }
+}
+
+@keyframes cat-breathe {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(1px); }
+}
+
+@keyframes cat-stretch {
+  0%   { transform: scaleX(1) scaleY(1) translateY(0); }
+  25%  { transform: scaleX(1.2) scaleY(0.75) translateY(4px); }
+  55%  { transform: scaleX(0.92) scaleY(1.18) translateY(-6px); }
+  100% { transform: scaleX(1) scaleY(1) translateY(0); }
+}
+
+@keyframes mug-sip {
+  0%   { transform: rotate(0deg); }
+  30%  { transform: rotate(-12deg); }
+  60%  { transform: rotate(-8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes ear-twitch {
+  0%, 90%, 100% { transform: rotate(0deg); }
+  93%           { transform: rotate(-6deg); }
+  96%           { transform: rotate(4deg); }
+}
+
+.pixel-sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.coffee-mug-wrap {
+  position: relative;
+  width: 48px;
+  height: 56px;
+}
+
+.coffee-mug-wrap.sipping {
+  animation: mug-sip 0.5s ease;
+}
+
+.coffee-steam {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 4px;
+  background-color: rgba(220, 230, 240, 0.9);
+  box-shadow:
+    4px 4px 0 rgba(200, 210, 220, 0.5),
+    0 8px 0 rgba(180, 190, 200, 0.3);
+}
+
+.coffee-steam-1 { left: 14px; animation: steam-wisp-1 2.2s ease-out infinite; }
+.coffee-steam-2 { left: 22px; animation: steam-wisp-2 2.6s ease-out infinite 0.6s; }
+.coffee-steam-3 { left: 30px; animation: steam-wisp-3 2s ease-out infinite 1.1s; }
+
+.cat-sprite-wrap {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cat-sprite-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+}
+
+.cat-sprite-wrap.sleeping {
+  animation: cat-breathe 3.5s ease-in-out infinite;
+}
+
+.cat-sprite-wrap.awake {
+  filter: brightness(1.12) drop-shadow(0 0 8px rgba(57, 255, 20, 0.4));
+}
+
+.cat-sprite-wrap.stretching {
+  animation: cat-stretch 0.65s ease;
+}
+
+.cat-video-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cat-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  background: transparent;
+}
+
+.cat-video-wrap.sleeping {
+  animation: cat-breathe 3.5s ease-in-out infinite;
+}
+
+.cat-video-wrap.awake .cat-video {
+  filter: brightness(1.15) drop-shadow(0 0 6px rgba(57, 255, 20, 0.35));
+}
+
+.cat-video-wrap.stretching {
+  animation: cat-stretch 0.65s ease;
+}
+
+.cat-sprite {
+  position: relative;
+  width: 96px;
+  height: 56px;
+}
+
+.cat-sprite.sleeping {
+  animation: cat-breathe 3.5s ease-in-out infinite;
+}
+
+.cat-sprite.stretching {
+  animation: cat-stretch 0.65s ease;
+}
+
+.cat-tail {
+  transform-origin: 4px 8px;
+}
+
+.cat-sprite.sleeping .cat-tail {
+  animation: tail-swish 2.4s ease-in-out infinite;
+}
+
+.cat-ear-twitch {
+  transform-origin: bottom center;
+  animation: ear-twitch 4s ease-in-out infinite;
+}
+
+.cat-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #1a1a2e;
+  border: 2px solid var(--color-accent);
+  padding: 10px 12px;
+  width: 230px;
+  font-size: 8px;
+  color: var(--color-text);
+  line-height: 1.8;
+  z-index: 10;
+  font-family: var(--scene-font);
+}
+
+.cat-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--color-accent);
+}

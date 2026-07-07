@@ -1,0 +1,119 @@
+:root {
+  --color-bg:         #0d0d1a;
+  --color-room:       #1a1a2e;
+  --color-surface:    #16213e;
+  --color-accent:     #e94560;
+  --color-green:      #39ff14;
+  --color-orange:     #ff6b35;
+  --color-teal:       #00f5d4;
+  --color-text:       #c8c8d4;
+  --color-muted:      #6b6b8a;
+  --pixel-font:       'Press Start 2P', monospace;
+  --scene-font:       'Courier New', Courier, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--pixel-font);
+  overflow-x: hidden;
+}
+
+* { cursor: crosshair; }
+
+button, [role='button'], .clickable, .scene-object {
+  cursor: pointer;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 24px;
+}
+
+.modal-panel {
+  background-color: var(--color-bg);
+  border: 3px solid var(--color-accent);
+  padding: 32px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-close {
+  background: none;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  padding: 4px 12px;
+  font-size: 8px;
+  font-family: var(--pixel-font);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.modal-close:hover {
+  background-color: rgba(233, 69, 96, 0.15);
+}
+
+.scroll-hint {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  color: var(--color-muted);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.scroll-spacer {
+  height: 200vh;
+  pointer-events: none;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.game-card {
+  border: 2px solid var(--color-card-color, var(--color-accent));
+  padding: 24px;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.game-card:hover {
+  background-color: color-mix(in srgb, var(--color-card-color, var(--color-accent)) 8%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-card-color, var(--color-accent)) 40%, transparent);
+}

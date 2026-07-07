@@ -1,0 +1,66 @@
+@keyframes steam {
+  0%   { opacity: 0.7; transform: translateY(0) scaleX(1); }
+  40%  { opacity: 0.5; transform: translateY(-8px) scaleX(1.15); }
+  100% { opacity: 0;   transform: translateY(-22px) scaleX(0.7); }
+}
+
+@keyframes tail-swish {
+  0%   { transform: rotate(-25deg); }
+  50%  { transform: rotate(25deg); }
+  100% { transform: rotate(-25deg); }
+}
+
+@keyframes monitor-flicker {
+  0%, 88%, 92%, 96%, 100% { opacity: 1; }
+  89%  { opacity: 0.92; }
+  90%  { opacity: 0.78; }
+  91%  { opacity: 0.95; }
+  94%  { opacity: 0.82; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.15; }
+}
+
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 4px currentColor; }
+  50%      { opacity: 0.2; box-shadow: none; }
+}
+
+@keyframes cat-stretch {
+  0%   { transform: scaleX(1) scaleY(1); }
+  30%  { transform: scaleX(1.35) scaleY(0.65); }
+  60%  { transform: scaleX(0.88) scaleY(1.25); }
+  100% { transform: scaleX(1) scaleY(1); }
+}
+
+@keyframes slide-in {
+  from { transform: translateX(120%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pixel-pulse {
+  0%, 100% { filter: brightness(1.2) drop-shadow(0 0 4px var(--color-accent)); }
+  50%      { filter: brightness(1.35) drop-shadow(0 0 14px var(--color-accent)); }
+}
+
+@keyframes scroll-hint-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
+.anim-steam        { animation: steam 2.4s ease-out infinite; }
+.anim-tail         { animation: tail-swish 2.8s ease-in-out infinite; }
+.anim-flicker      { animation: monitor-flicker 4s linear infinite; }
+.anim-spin         { animation: spin 1.5s linear infinite; }
+.anim-blink        { animation: blink 1.2s step-start infinite; }
+.anim-led          { animation: led-pulse 2s ease-in-out infinite; }
+.anim-stretch      { animation: cat-stretch 0.6s ease; }
+.anim-slide-in     { animation: slide-in 0.3s ease-out; }
+.anim-scroll-hint  { animation: scroll-hint-blink 1.5s step-start infinite; }
