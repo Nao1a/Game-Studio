@@ -315,7 +315,7 @@ export default function Home() {
           zIndex: 1,
         }}
       >
-        <p>© 2024 PIXELFORGE STUDIOS // ALL RIGHTS RESERVED</p>
+        <p>© 2026 NAOL MULISA // ALL RIGHTS RESERVED</p>
         <p style={{ marginTop: '8px' }}>MADE WITH ☕ AND TOO MANY BUG FIXES</p>
       </footer>
     </div>
