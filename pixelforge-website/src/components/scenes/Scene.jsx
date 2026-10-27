@@ -99,10 +99,10 @@ export default function Scene() {
     setToast(message)
   }
 
-  const panProgress = canPan ? Math.min(1, Math.max(0, (progress - 0.42) / 0.22)) : 1
+  const panProgress = canPan ? Math.min(1, Math.max(0, (progress - 0.5) / 0.25)) : 1
   const scenePan = `-${ROOM_WIDTH * panProgress}px`
-  const roomOneReveal = Math.min(1, progress / 0.35)
-  const roomTwoReveal = Math.min(1, Math.max(0, (progress - 0.42) / 0.35))
+  const roomOneReveal = Math.min(1, progress / 0.2)
+  const roomTwoReveal = Math.min(1, Math.max(0, (progress - 0.5) / 0.3))
 
   return (
     <section className='scene-journey' ref={journeyRef}>
